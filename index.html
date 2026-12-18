@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#09090b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>متجر ابن المحب | Ibn Al-Moheb AI Store</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #09090b;
+      --surface: #121216;
+      --surface-light: #1a1a21;
+      --border: #2a2416;
+      --gold: #d4af37;
+      --gold-light: #f6d365;
+      --bronze: #a67c00;
+      --text: #f8f5ec;
+      --muted: #a1a1aa;
+      --success: #10b981;
+      --whatsapp: #25d366;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Cairo', 'Poppins', sans-serif;
+      padding-bottom: 95px;
+      min-height: 100vh;
+    }
+
+    html[dir="ltr"] body {
+      font-family: 'Poppins', 'Cairo', sans-serif;
+    }
+
+    /* الهيدر العلوي */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(9, 9, 11, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--bronze));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 17px;
+      color: #09090b;
+      box-shadow: 0 4px 18px rgba(212, 175, 55, 0.35);
+    }
+
+    .brand h1 {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--gold-light);
+      line-height: 1.2;
+    }
+
+    .brand p {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* محول العملات واللغة */
+    .switcher {
+      display: flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .sw-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 5px 8px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+      font-family: inherit;
+    }
+
+    .sw-btn.active {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #09090b;
+    }
+
+    .lang-btn {
+      background: var(--surface);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* البنر الترحيبي */
+    .hero {
+      background: radial-gradient(circle at top, rgba(212, 175, 55, 0.18), rgba(18, 18, 22, 0.95));
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: 18px;
+      padding: 22px 18px;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .hero h2 {
+      font-size: 20px;
+      margin-bottom: 8px;
+      background: linear-gradient(90deg, var(--gold-light), var(--gold), #fff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    /* شريط التصنيفات */
+    .categories {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+      scrollbar-width: none;
+    }
+    .categories::-webkit-scrollbar { display: none; }
+
+    .cat-btn {
+      white-space: nowrap;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+      font-family: inherit;
+    }
+
+    .cat-btn.active {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #09090b;
+      border-color: transparent;
+      font-weight: 800;
+    }
+
+    /* شبكة الخدمات */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: 0.25s;
+    }
+
+    .card:hover {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(212, 175, 55, 0.12);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .card-icon { font-size: 28px; }
+
+    .badge {
+      font-size: 11px;
+      background: rgba(212, 175, 55, 0.14);
+      color: var(--gold-light);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      padding: 3px 9px;
+      border-radius: 8px;
+      font-weight: 700;
+    }
+
+    .card h3 {
+      font-size: 15px;
+      margin-bottom: 6px;
+      color: #fff;
+    }
+
+    .card p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.55;
+      margin-bottom: 14px;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .price {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--gold-light);
+    }
+
+    .add-btn {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #09090b;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .add-btn:active { transform: scale(0.96); }
+
+    /* شريط السلة العائم */
+    .cart-bar {
+      position: fixed;
+      bottom: 16px;
+      left: 16px;
+      right: 16px;
+      max-width: 928px;
+      margin: 0 auto;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #09090b;
+      padding: 14px 18px;
+      border-radius: 16px;
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+      cursor: pointer;
+      z-index: 60;
+      font-weight: 800;
+    }
+
+    .cart-bar.show { display: flex; }
+
+    /* نافذة السلة والدفع */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 100;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 22px 22px 0 0;
+      padding: 20px;
+      border-top: 2px solid var(--gold);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-header h3 { color: var(--gold-light); font-size: 17px; }
+
+    .close-btn {
+      background: var(--surface-light);
+      color: var(--gold-light);
+      border: 1px solid var(--border);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 12px;
+      margin-bottom: 8px;
+    }
+
+    .qty-controls { display: flex; align-items: center; gap: 8px; }
+    .qty-btn {
+      background: var(--surface-light);
+      color: var(--gold-light);
+      border: 1px solid var(--border);
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .form-group { margin-top: 12px; }
+    .form-group label { display: block; font-size: 13px; margin-bottom: 5px; color: var(--muted); }
+    .form-group input, .form-group textarea, .form-group select {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .payment-box {
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px dashed var(--gold);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+      font-size: 13px;
+      line-height: 1.75;
+    }
+
+    .copy-btn {
+      background: var(--gold);
+      color: #09090b;
+      border: none;
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      margin: 0 6px;
+      font-family: inherit;
+    }
+
+    .whatsapp-btn {
+      width: 100%;
+      margin-top: 16px;
+      background: var(--whatsapp);
+      color: #042410;
+      border: none;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- الهيدر -->
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo">AI</div>
+        <div>
+          <h1 id="t-storeName">متجر ابن المحب</h1>
+          <p id="t-storeSub">لخدمات الذكاء الاصطناعي وصناعة المحتوى</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <!-- محول العملات -->
+        <div class="switcher">
+          <button class="sw-btn active" onclick="setCurrency('USD', this)">$</button>
+          <button class="sw-btn" onclick="setCurrency('SAR', this)" id="t-sar">سعودي</button>
+          <button class="sw-btn" onclick="setCurrency('YER', this)" id="t-yer">يمني</button>
+        </div>
+        <!-- زر اللغة -->
+        <button class="lang-btn" onclick="toggleLanguage()" id="langToggle">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- البنر -->
+    <div class="hero">
+      <h2 id="t-heroTitle">اصنع محتوى إبداعي يخطف الأنظار ✨</h2>
+      <p id="t-heroDesc">فيديوهات أنيميشن وسينمائية، إعلانات تجارية، تصميم شخصيات، وصوتيات احترافية بالذكاء الاصطناعي — بأعلى جودة وتسليم سريع.</p>
+    </div>
+
+    <!-- التصنيفات -->
+    <div class="categories" id="categoriesBar"></div>
+
+    <!-- قائمة الخدمات -->
+    <div class="grid" id="servicesGrid"></div>
+
+    <footer id="t-footer">
+      © متجر ابن المحب | للتواصل المباشر: 733976590
+    </footer>
+  </div>
+
+  <!-- شريط السلة العائم -->
+  <div class="cart-bar" id="cartBar" onclick="openCart()">
+    <div id="cartCount">0</div>
+    <div>
+      <span id="t-checkout">إتمام الطلب</span> (<span id="cartTotalBar">0</span>)
+    </div>
+  </div>
+
+  <!-- نافذة السلة والدفع -->
+  <div class="modal-overlay" id="cartModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="t-cartTitle">🛒 سلة الخدمات وإتمام الطلب</h3>
+        <button class="close-btn" onclick="closeCart()">×</button>
+      </div>
+
+      <div id="cartItemsList"></div>
+
+      <div style="display:flex; justify-content:space-between; margin: 14px 0; font-size: 16px; font-weight: 800;">
+        <span id="t-totalLabel">الإجمالي:</span>
+        <span id="cartTotalModal" style="color: var(--gold-light);">0</span>
+      </div>
+
+      <div class="form-group">
+        <label id="t-nameLabel">اسمك الكريم</label>
+        <input type="text" id="custName" placeholder="" />
+      </div>
+
+      <div class="form-group">
+        <label id="t-payLabel">طريقة الدفع المفضلة</label>
+        <select id="payMethod" onchange="updatePaymentInfo()">
+          <option value="kuraimi" id="t-optKuraimi">بنك الكريمي (إيداع / تحويل)</option>
+          <option value="transfer" id="t-optTransfer">حوالة مالية (النجم / الامتياز / السويد)</option>
+        </select>
+      </div>
+
+      <div class="payment-box" id="paymentDetails"></div>
+
+      <div class="form-group">
+        <label id="t-notesLabel">تفاصيل أو فكرة طلبك (اختياري)</label>
+        <textarea id="custNotes" rows="3" placeholder=""></textarea>
+      </div>
+
+      <button class="whatsapp-btn" onclick="sendWhatsApp()" id="t-waBtn">
+        💬 تأكيد وإرسال الطلب عبر واتساب
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // ⚙️ 1. منطقة التعديل السريع (عدّل بياناتك وأسعار الصرف هنا متى ما أردت)
+    // =========================================================================
+    const CONFIG = {
+      whatsappNumber: "967733976590",      // رقم الواتساب بمفتاح الدولة
+      displayPhone: "733976590",           // الرقم الظاهر للعملاء
+      kuraimiAccount: "ضع رقم حساب الكريمي هنا", // <-- عدّل رقم حسابك في الكريمي
+      recipientNameAr: "حسن عبدالقوي محب",       // الاسم بالعربي للحوالات
+      recipientNameEn: "Hassan Abdulqawi Moheb", // الاسم بالإنجليزي للحوالات
+
+      // أسعار الصرف مقابل 1 دولار (عدّل سعر اليمني متى ما تغيّر الصرف)
+      currencies: {
+        USD: { symbolAr: "$", symbolEn: "$", rate: 1 },
+        SAR: { symbolAr: "ر.س", symbolEn: "SAR", rate: 3.75 },
+        YER: { symbolAr: "ر.ي", symbolEn: "YER", rate: 530 } // <-- عدّل الصرف هنا
+      }
+    };
+
+    // =========================================================================
+    // 📦 2. قائمة الخدمات (أضف أو عدّل أو احذف أي خدمة بسهولة)
+    // =========================================================================
+    const SERVICES = [
+      {
+        id: 1,
+        category: "video",
+        icon: "🎬",
+        priceUSD: 10,
+        badgeAr: "الأكثر طلباً", badgeEn: "Best Seller",
+        titleAr: "فيديو قصير بالذكاء الاصطناعي (Reels / Shorts)",
+        titleEn: "AI Short Video (Reels / Shorts / TikTok)",
+        descAr: "إنتاج فيديو طولي 9:16 احترافي (أنيميشن 3D أو سينمائي واقعي) مناسب لتيك توك ويوتيوب شورتس.",
+        descEn: "Professional vertical 9:16 AI video (3D animation or realistic cinematic) tailored for TikTok & Shorts."
+      },
+      {
+        id: 2,
+        category: "video",
+        icon: "🔥",
+        priceUSD: 40,
+        badgeAr: "باقة توفير", badgeEn: "Value Pack",
+        titleAr: "باقة 5 فيديوهات قصيرة لصناع المحتوى",
+        titleEn: "5 Short Videos Bundle for Creators",
+        descAr: "5 فيديوهات قصصية أو ترفيهية متكاملة مع مونتاج ومؤثرات صوتية وكتابة نصوص جذابة.",
+        descEn: "5 engaging story or comedy videos complete with editing, sound effects, and creative scripts."
+      },
+      {
+        id: 3,
+        category: "ads",
+        icon: "📢",
+        priceUSD: 20,
+        badgeAr: "للمتاجر والمشاريع", badgeEn: "For Businesses",
+        titleAr: "إعلان فيديو ترويجي كامل لمشروعك",
+        titleEn: "Full Promotional AI Video Ad",
+        descAr: "كتابة سيناريو إعلاني مقنع + فيديو احترافي بالذكاء الاصطناعي + تعليق صوتي لزيادة مبيعاتك.",
+        descEn: "Persuasive ad script + high-end AI commercial video + voiceover to boost your sales."
+      },
+      {
+        id: 4,
+        category: "design",
+        icon: "🎨",
+        priceUSD: 5,
+        badgeAr: "جودة عالية", badgeEn: "High Quality",
+        titleAr: "تصميم بورتريه أو شخصية كرتونية ثابتة",
+        titleEn: "AI Portrait or Custom Character Design",
+        descAr: "تصميم شخصية خاصة بقناتك من عدة زوايا، أو صور بورتريه احترافية بملابس تقليدية أو رسمية.",
+        descEn: "Multi-angle consistent character sheet for your channel, or luxury AI portraits."
+      },
+      {
+        id: 5,
+        category: "ads",
+        icon: "🖼️",
+        priceUSD: 12,
+        badgeAr: "سريع", badgeEn: "Fast Delivery",
+        titleAr: "باقة 3 تصاميم بوسترات إعلانية",
+        titleEn: "3 Social Media Ad Posters Pack",
+        descAr: "تصاميم سوشيال ميديا جذابة لمنتجاتك أو خدماتك جاهزة للنشر على فيسبوك وإنستغرام.",
+        descEn: "Eye-catching promotional posters ready for Instagram, Facebook, and WhatsApp."
+      },
+      {
+        id: 6,
+        category: "audio",
+        icon: "🎵",
+        priceUSD: 8,
+        badgeAr: "مميز", badgeEn: "Unique",
+        titleAr: "أغنية أو أنشودة مخصصة بالذكاء الاصطناعي",
+        titleEn: "Custom AI Song or Jingle",
+        descAr: "تأليف كلمات وتلحين وإنتاج أغنية ترويجية أو حماسية أو كوميدية مخصصة باسمك أو مشروعك.",
+        descEn: "Custom lyrics, melody, and full AI audio production for your brand or channel."
+      }
+    ];
+
+    // =========================================================================
+    // 🌐 3. نصوص الترجمة (عربي / إنجليزي)
+    // =========================================================================
+    const TEXTS = {
+      ar: {
+        storeName: "متجر ابن المحب",
+        storeSub: "لخدمات الذكاء الاصطناعي وصناعة المحتوى",
+        sar: "سعودي", yer: "يمني",
+        heroTitle: "اصنع محتوى إبداعي يخطف الأنظار ✨",
+        heroDesc: "فيديوهات أنيميشن وسينمائية، إعلانات تجارية، تصميم شخصيات، وصوتيات احترافية بالذكاء الاصطناعي — بأعلى جودة وتسليم سريع.",
+        cats: { all: "الكل", video: "🎬 فيديوهات AI", ads: "📢 إعلانات وتسويق", design: "🎨 صور وشخصيات", audio: "🎵 صوتيات وأغاني" },
+        addBtn: "+ أضف للسلة",
+        itemsWord: "خدمات في السلة",
+        checkout: "إتمام الطلب",
+        cartTitle: "🛒 سلة الخدمات وإتمام الطلب",
+        totalLabel: "الإجمالي:",
+        nameLabel: "اسمك الكريم",
+        namePh: "مثال: أحمد محمد",
+        payLabel: "طريقة الدفع المفضلة",
+        optKuraimi: "بنك الكريمي (إيداع / تحويل)",
+        optTransfer: "حوالة مالية (النجم / الامتياز / السويد)",
+        notesLabel: "تفاصيل أو فكرة طلبك (اختياري)",
+        notesPh: "اكتب فكرة الفيديو أو الإعلان الذي تريده...",
+        waBtn: "💬 تأكيد وإرسال الطلب عبر واتساب",
+        copyBtn: "نسخ",
+        copied: "تم النسخ بنجاح: ",
+        footer: `© متجر ابن المحب | للتواصل المباشر: ${CONFIG.displayPhone}`
+      },
+      en: {
+        storeName: "Ibn Al-Moheb Store",
+        storeSub: "AI & Content Creation Services",
+        sar: "SAR", yer: "YER",
+        heroTitle: "Create Eye-Catching AI Content ✨",
+        heroDesc: "3D animation & cinematic videos, commercial ads, character design, and custom AI audio — premium quality & fast delivery.",
+        cats: { all: "All", video: "🎬 AI Videos", ads: "📢 Ads & Marketing", design: "🎨 Images & Characters", audio: "🎵 Audio & Songs" },
+        addBtn: "+ Add to Cart",
+        itemsWord: "items in cart",
+        checkout: "Checkout",
+        cartTitle: "🛒 Your Cart & Checkout",
+        totalLabel: "Total:",
+        nameLabel: "Your Name",
+        namePh: "e.g., Ahmed Ali",
+        payLabel: "Preferred Payment Method",
+        optKuraimi: "Al-Kuraimi Bank (Deposit / Transfer)",
+        optTransfer: "Money Transfer (Al-Najm / Imtiaz / etc.)",
+        notesLabel: "Order Details / Idea (Optional)",
+        notesPh: "Describe your video or ad idea...",
+        waBtn: "💬 Confirm & Order via WhatsApp",
+        copyBtn: "Copy",
+        copied: "Copied successfully: ",
+        footer: `© Ibn Al-Moheb Store | Direct Contact: ${CONFIG.displayPhone}`
+      }
+    };
+
+    let lang = "ar";
+    let currentCurrency = "USD";
+    let currentCategory = "all";
+    let cart = [];
+
+    function toggleLanguage() {
+      lang = lang === "ar" ? "en" : "ar";
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+      document.getElementById("langToggle").innerText = lang === "ar" ? "EN" : "عربي";
+      applyTexts();
+      renderCategories();
+      renderServices();
+      updateCartUI();
+      updatePaymentInfo();
+    }
+
+    function applyTexts() {
+      const t = TEXTS[lang];
+      document.getElementById("t-storeName").innerText = t.storeName;
+      document.getElementById("t-storeSub").innerText = t.storeSub;
+      document.getElementById("t-sar").innerText = t.sar;
+      document.getElementById("t-yer").innerText = t.yer;
+      document.getElementById("t-heroTitle").innerText = t.heroTitle;
+      document.getElementById("t-heroDesc").innerText = t.heroDesc;
+      document.getElementById("t-checkout").innerText = t.checkout;
+      document.getElementById("t-cartTitle").innerText = t.cartTitle;
+      document.getElementById("t-totalLabel").innerText = t.totalLabel;
+      document.getElementById("t-nameLabel").innerText = t.nameLabel;
+      document.getElementById("custName").placeholder = t.namePh;
+      document.getElementById("t-payLabel").innerText = t.payLabel;
+      document.getElementById("t-optKuraimi").innerText = t.optKuraimi;
+      document.getElementById("t-optTransfer").innerText = t.optTransfer;
+      document.getElementById("t-notesLabel").innerText = t.notesLabel;
+      document.getElementById("custNotes").placeholder = t.notesPh;
+      document.getElementById("t-waBtn").innerText = t.waBtn;
+      document.getElementById("t-footer").innerText = t.footer;
+    }
+
+    function formatPrice(usd) {
+      const c = CONFIG.currencies[currentCurrency];
+      const val = Math.round(usd * c.rate);
+      const sym = lang === "ar" ? c.symbolAr : c.symbolEn;
+      return `${val.toLocaleString('en-US')} ${sym}`;
+    }
+
+    function setCurrency(curr, btn) {
+      currentCurrency = curr;
+      document.querySelectorAll('.sw-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderServices();
+      updateCartUI();
+    }
+
+    function renderCategories() {
+      const bar = document.getElementById("categoriesBar");
+      const cats = TEXTS[lang].cats;
+      bar.innerHTML = Object.keys(cats).map(key => `
+        <button class="cat-btn ${currentCategory === key ? 'active' : ''}" onclick="filterServices('${key}')">
+          ${cats[key]}
+        </button>
+      `).join('');
+    }
+
+    function filterServices(cat) {
+      currentCategory = cat;
+      renderCategories();
+      renderServices();
+    }
+
+    function renderServices() {
+      const grid = document.getElementById('servicesGrid');
+      const t = TEXTS[lang];
+      const filtered = currentCategory === 'all'
+        ? SERVICES
+        : SERVICES.filter(s => s.category === currentCategory);
+
+      grid.innerHTML = filtered.map(s => `
+        <div class="card">
+          <div>
+            <div class="card-top">
+              <span class="card-icon">${s.icon}</span>
+              <span class="badge">${lang === 'ar' ? s.badgeAr : s.badgeEn}</span>
+            </div>
+            <h3>${lang === 'ar' ? s.titleAr : s.titleEn}</h3>
+            <p>${lang === 'ar' ? s.descAr : s.descEn}</p>
+          </div>
+          <div class="card-footer">
+            <span class="price">${formatPrice(s.priceUSD)}</span>
+            <button class="add-btn" onclick="addToCart(${s.id})">${t.addBtn}</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addToCart(id) {
+      const existing = cart.find(item => item.id === id);
+      if (existing) existing.qty++;
+      else cart.push({ id, qty: 1 });
+      updateCartUI();
+    }
+
+    function changeQty(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+      updateCartUI();
+      if (cart.length === 0) closeCart();
+    }
+
+    function getCartTotalUSD() {
+      return cart.reduce((sum, item) => {
+        const s = SERVICES.find(x => x.id === item.id);
+        return sum + (s.priceUSD * item.qty);
+      }, 0);
+    }
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((s, i) => s + i.qty, 0);
+      const totalStr = formatPrice(getCartTotalUSD());
+
+      document.getElementById('cartCount').innerText = `${totalItems} ${TEXTS[lang].itemsWord}`;
+      document.getElementById('cartTotalBar').innerText = totalStr;
+      document.getElementById('cartTotalModal').innerText = totalStr;
+
+      const bar = document.getElementById('cartBar');
+      if (totalItems > 0) bar.classList.add('show');
+      else bar.classList.remove('show');
+
+      const list = document.getElementById('cartItemsList');
+      list.innerHTML = cart.map(item => {
+        const s = SERVICES.find(x => x.id === item.id);
+        const title = lang === 'ar' ? s.titleAr : s.titleEn;
+        return `
+          <div class="cart-item">
+            <div style="font-size:13px; max-width:65%;">
+              <strong>${title}</strong><br>
+              <span style="color:var(--gold-light);">${formatPrice(s.priceUSD * item.qty)}</span>
+            </div>
+            <div class="qty-controls">
+              <button class="qty-btn" onclick="changeQty(${s.id}, -1)">-</button>
+              <span>${item.qty}</span>
+              <button class="qty-btn" onclick="changeQty(${s.id}, 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updatePaymentInfo() {
+      const method = document.getElementById('payMethod').value;
+      const box = document.getElementById('paymentDetails');
+      const recName = lang === 'ar' ? CONFIG.recipientNameAr : CONFIG.recipientNameEn;
+      const copyLabel = TEXTS[lang].copyBtn;
+
+      if (method === 'kuraimi') {
+        box.innerHTML = lang === 'ar'
+          ? `<strong>🏦 بيانات الدفع عبر بنك الكريمي:</strong><br>
+             الاسم: <strong>${recName}</strong><br>
+             رقم الحساب: <strong>${CONFIG.kuraimiAccount}</strong>
+             <button class="copy-btn" onclick="copyText('${CONFIG.kuraimiAccount}')">${copyLabel}</button><br>
+             <span style="color:var(--muted); font-size:11px;">* أرسل صورة السند في الواتساب بعد تأكيد الطلب.</span>`
+          : `<strong>🏦 Al-Kuraimi Bank Details:</strong><br>
+             Name: <strong>${recName}</strong><br>
+             Account No: <strong>${CONFIG.kuraimiAccount}</strong>
+             <button class="copy-btn" onclick="copyText('${CONFIG.kuraimiAccount}')">${copyLabel}</button><br>
+             <span style="color:var(--muted); font-size:11px;">* Please send the receipt on WhatsApp after ordering.</span>`;
+      } else {
+        box.innerHTML = lang === 'ar'
+          ? `<strong>💸 بيانات التحويل عبر شبكات الحوالات:</strong><br>
+             باسم المستلم: <strong>${recName}</strong>
+             <button class="copy-btn" onclick="copyText('${recName}')">${copyLabel}</button><br>
+             رقم الهاتف: <strong>${CONFIG.displayPhone}</strong><br>
+             <span style="color:var(--muted); font-size:11px;">* أرسل رقم الحوالة في الواتساب للبدء فوراً.</span>`
+          : `<strong>💸 Money Transfer Details:</strong><br>
+             Recipient: <strong>${recName}</strong>
+             <button class="copy-btn" onclick="copyText('${recName}')">${copyLabel}</button><br>
+             Phone: <strong>${CONFIG.displayPhone}</strong><br>
+             <span style="color:var(--muted); font-size:11px;">* Send the transfer number on WhatsApp to start immediately.</span>`;
+      }
+    }
+
+    function copyText(text) {
+      navigator.clipboard.writeText(text);
+      alert(TEXTS[lang].copied + text);
+    }
+
+    function openCart() {
+      updatePaymentInfo();
+      document.getElementById('cartModal').classList.add('open');
+    }
+
+    function closeCart() {
+      document.getElementById('cartModal').classList.remove('open');
+    }
+
+    function sendWhatsApp() {
+      const name = document.getElementById('custName').value.trim() || (lang === 'ar' ? "عميل جديد" : "New Customer");
+      const payEl = document.getElementById('payMethod');
+      const payText = payEl.options[payEl.selectedIndex].text;
+      const notes = document.getElementById('custNotes').value.trim() || (lang === 'ar' ? "لا توجد ملاحظات" : "No notes");
+
+      let msg = lang === 'ar'
+        ? `مرحباً *متجر ابن المحب*، أرغب بطلب الخدمات التالية:\n\n`
+        : `Hello *Ibn Al-Moheb Store*, I would like to order:\n\n`;
+
+      cart.forEach((item, idx) => {
+        const s = SERVICES.find(x => x.id === item.id);
+        const title = lang === 'ar' ? s.titleAr : s.titleEn;
+        msg += `${idx + 1}. ${title} (x${item.qty}) - ${formatPrice(s.priceUSD * item.qty)}\n`;
+      });
+
+      if (lang === 'ar') {
+        msg += `\n💰 *الإجمالي:* ${formatPrice(getCartTotalUSD())}`;
+        msg += `\n👤 *الاسم:* ${name}`;
+        msg += `\n💳 *طريقة الدفع:* ${payText}`;
+        msg += `\n📝 *التفاصيل:* ${notes}`;
+      } else {
+        msg += `\n💰 *Total:* ${formatPrice(getCartTotalUSD())}`;
+        msg += `\n👤 *Name:* ${name}`;
+        msg += `\n💳 *Payment:* ${payText}`;
+        msg += `\n📝 *Details:* ${notes}`;
+      }
+
+      const url = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank');
+    }
+
+    // تشغيل المتجر
+    applyTexts();
+    renderCategories();
+    renderServices();
+  </script>
+</body>
+</html>
